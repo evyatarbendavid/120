@@ -30,5 +30,5 @@ Then commit your code in its own repo as usual. One line, no more.
   personal details. `add` refuses text that looks like one. Public repo 120 holds only this skill, never the data.
 - Never delete or rewrite a catalog line; to correct one, tell the owner.
 - Do not install hooks to automate this; the standing instruction in `~/.claude/CLAUDE.md` is enough.
-- Writing goes to branch `claude/session-data-management-2aem9s` of the owner's repo `99` through `gh api`. If `gh`
+- Writing goes to branch `claude/session-data-management-2aem9s` of the owner's repo `99` through `git push` (the proxy refuses `gh api` writes; `add` finds or clones a checkout itself; if the repo is not attached, `add_repo` it with push access). If git
   is missing or refused, say so and give the owner the line to add.
