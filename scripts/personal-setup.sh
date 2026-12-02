@@ -170,6 +170,15 @@ About 150 niche skills appear in the skill list as a bare name with no descripti
 MEMEOF
   log "added name-only skills instructions to ~/.claude/CLAUDE.md"
 fi
+if ! grep -q "own-first (from evyatarbendavid/120)" "$MEM" 2>/dev/null; then
+  cat >> "$MEM" <<'MEMEOF'
+
+<!-- own-first (from evyatarbendavid/120) -->
+## Use what the owner already built before buying or building
+Before building a system or picking a paid or external service (booking, bots, forms, scrapers, video tools, calculators, anything), use the `own-first` skill: search the owner's catalog of things they already built (`python3 ~/.claude/skills/own-first/scripts/catalog.py search <words>`) and reuse a match. If nothing matches and the owner asks you to build it yourself instead of using an external or paid tool, build it, then add it with `catalog.py add` so every later session finds it. Never put secrets, tokens, customer data or personal details in the catalog.
+MEMEOF
+  log "added own-first instructions to ~/.claude/CLAUDE.md"
+fi
 
 # 2) project level, in every checked-out repo (this is what cloud sessions load)
 # Prefer the stable link the image keeps current (/opt/pw-browsers/chromium); fall back to any
