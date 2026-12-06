@@ -891,10 +891,18 @@
     "support": [
      "reel-edit-hooks",
      "caption-animation",
-     "hyperframes"
+     "hyperframes",
+     "short-editing",
+     "studio-script",
+     "hook-formulas-100",
+     "viral-hooks",
+     "steal",
+     "clips",
+     "talking-head-recut"
     ],
     "check": [
-     "short-form-video"
+     "short-form-video",
+     "edit-delivery-qa"
     ]
    },
    "agents": [
