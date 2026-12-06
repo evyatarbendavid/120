@@ -111,3 +111,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `editing` | [https://github.com/Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `studio-script` | [https://github.com/Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `short-editing` | [https://github.com/Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `steal` | [https://github.com/Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | MIT |
