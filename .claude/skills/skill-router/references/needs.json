@@ -898,17 +898,26 @@
      "viral-hooks",
      "steal",
      "clips",
-     "talking-head-recut"
+     "talking-head-recut",
+     "retention-reel",
+     "hook-lab",
+     "halo-cut",
+     "bold-bounce",
+     "clip-miner",
+     "ugc-ad-matrix",
+     "platform-pack",
+     "talking-head-cut"
     ],
     "check": [
      "short-form-video",
-     "edit-delivery-qa"
+     "edit-delivery-qa",
+     "video-check"
     ]
    },
    "agents": [
     "Short-Video Editing Coach"
    ],
-   "note": "Hebrew captions: right-to-left, check a few frames. Approve the cut plan before rendering.",
+   "note": "Hebrew captions: right-to-left, check a few frames. Approve the cut plan before rendering. Engine for the Video Studio styles: video-studio-core (pip: faster-whisper playwright numpy pillow opencv-python mediapipe + ffmpeg).",
    "yields_to": [
     "conversion_page",
     "website_build",
