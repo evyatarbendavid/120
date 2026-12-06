@@ -116,3 +116,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `youtube-editing` | [https://github.com/Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `broll` | [https://github.com/Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `reverse-engineer` | [https://github.com/kevinbadi/open-edits](https://github.com/kevinbadi/open-edits), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `viral-video-edits` | [https://github.com/BusyBee3333/viral-video-edit-skills](https://github.com/BusyBee3333/viral-video-edit-skills), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | MIT |
