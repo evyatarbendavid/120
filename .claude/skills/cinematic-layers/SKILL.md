@@ -1,6 +1,6 @@
 ---
 name: cinematic-layers
-description: Make a 3D game, scene, product shot or reel look expensive instead of "boxes": a named-layer checklist (Blender, PBR, normal map, instancing, volumetric clouds, shadow map, GI, SSR, particles, bloom; then base color, textures, lighting, fog, storm, post).
+description: 'Make a 3D game, scene, product shot or reel look expensive instead of "boxes": a named-layer checklist (Blender, PBR, normal map, instancing, volumetric clouds, shadow map, GI, SSR, particles, bloom; then base color, textures, lighting, fog, storm, post).'
 ---
 
 # cinematic-layers: add realism one named layer at a time

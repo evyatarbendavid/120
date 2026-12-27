@@ -1,6 +1,6 @@
 ---
 name: creative-studio
-description: Produce premium creatives end to end - Blender 3D films from code, before/after build-up reels, scroll and configurator websites, browser 3D games, and Meta ad campaigns. Triggers: סרטון תלת מימד, ריל, אתר גלילה, משחק, קמפיין, Blender, creatives.
+description: 'Produce premium creatives end to end - Blender 3D films from code, before/after build-up reels, scroll and configurator websites, browser 3D games, and Meta ad campaigns. Triggers: סרטון תלת מימד, ריל, אתר גלילה, משחק, קמפיין, Blender, creatives.'
 ---
 
 # creative-studio
