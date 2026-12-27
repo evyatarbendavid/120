@@ -7,6 +7,7 @@
 | dodoships.ai | garage, six steps, no AI video | short voice-over story, one lamp switched on, "comment GARAGE" |
 | jeremy_juchno | "Day 5 of learning Blender" | viewport first, then the finished shot; the gap is the hook |
 | lynam_up | hypercar website, "Client paid $3,650" (their claim) | filmed on a laptop in the dark, price as the hook |
+| promptroad | jungle cabin, eleven keywords | the camera flies to a new close-up for every keyword, then one wide shot with everything on; "comment JUNGLE" |
 | artem.novitckii | six animation skills | one prompt per effect; installed here as `graph`, `map-route`, `breakdown` and others |
 
 ## Template that fits all of them (20-26 s, 9:16)
@@ -17,3 +18,12 @@
 5. Last 2 s: a question that can be answered with a number.
 Keep the text inside the middle: 210 px from the top, nothing in the lowest 400 px. Loudness -14 LUFS.
 Like counts were read on 2026-12-27 and prove attention, not sales.
+
+## The bar: a rich world, not a list of effects
+The owner rejected our first browser race (2026-12-27): cone trees, an empty field, one camera. The jungle reel is the target:
+1. Every keyword gets **its own close-up** where the change is obvious (deck for shadows, cliff for displacement).
+2. The scene has a foreground, a middle and a far layer in every frame, and something moving in each.
+3. Nature is scanned or displaced, never cones and flat planes. Use Poly Haven models, or leave nature out.
+4. One place people want to be in. Choose the place before the effects.
+Its eleven keywords: displacement mapping, fractal trees, alpha masking, procedural textures, soft shadows (PCSS),
+ambient occlusion (GTAO), planar reflection, flow map, particle system, volumetric lighting, emissive + bloom.
