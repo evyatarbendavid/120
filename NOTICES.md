@@ -153,3 +153,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `blender-rendering` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-lighting-lookdev` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-pbr-materials` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `blender-hardsurface-modeling` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
