@@ -162,3 +162,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `blender-geometry-nodes` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-animation` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-video-editing` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `blender-texture-baking` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
