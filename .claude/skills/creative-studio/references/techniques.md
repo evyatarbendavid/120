@@ -62,3 +62,7 @@ Studio light on a dark floor always looks like 3D. What made the 911 GT3 look re
 7. **Where models come from.** Objaverse (Hugging Face) downloads without a login but holds models only up to about 2022. Newer ones are on Sketchfab: search is open
    (`api.sketchfab.com/v3/search?type=models&downloadable=true&q=`), the download needs the owner's login: they download the GLB and send it, or save a token in the credential form.
    Compare face counts: the same mesh uploaded by someone else under a freer licence is a re-upload, and the stricter licence of the original counts.
+8. **As a film.** `film_911.py MODEL SOLVE OUTDIR SHOT START-END` renders two kinds of shot: `away`, `sunset` (the car drives inside the photo) and close-ups
+   `wheel`, `lamp`, `hood`, `tail`, `wing` (moving camera, shallow focus, the same place as a soft background, real asphalt under the tyre).
+   `film_build.py SOLVE OUTDIR FRAMES...` grades both with the photo's own curve so they match. Test one 360x640 frame of every shot (about 15 s each)
+   and show the owner a storyboard before the full render. A new car needs only `load_X`, `look_X`, `real_X` in `car_911.py`, then `--car X`.
