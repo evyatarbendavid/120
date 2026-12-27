@@ -158,3 +158,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `blender-camera-framing` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-compositing` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-environment-kits` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `blender-export-pipelines` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
