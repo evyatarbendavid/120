@@ -47,6 +47,10 @@ python3 -c "import curl_cffi" >/dev/null 2>&1 || pipq curl_cffi || log "curl_cff
 # 1) user level
 mkdir -p "$HOME/.claude/skills"
 cp -r --update=none "$SKILLS/." "$HOME/.claude/skills/" 2>/dev/null
+# Shared kit of the animation skills (artemnovitckii/claude-animation-skills, MIT). They look for it at <skills>/../kit.
+if [ -d "$HERE/.claude/kit" ]; then
+  mkdir -p "$HOME/.claude/kit"; cp -r --update=none "$HERE/.claude/kit/." "$HOME/.claude/kit/" 2>/dev/null
+fi
 # web-hunter's skill_hunter.py vets downloaded skills with this scanner; keep a copy it can find.
 [ -f "$HERE/scripts/scan-skills.py" ] && cp "$HERE/scripts/scan-skills.py" "$HOME/.claude/skills/.scan-skills.py" 2>/dev/null
 log "user level: $(ls "$HOME/.claude/skills" | wc -l) entries in ~/.claude/skills"
@@ -190,6 +194,9 @@ for R in "$REPOS_ROOT"/*/; do
   [ -d "$R/.git" ] || continue
   EXC="$R/.git/info/exclude"; mkdir -p "$R/.git/info"; touch "$EXC"
   mkdir -p "$R/.claude/skills"
+  if [ -d "$HERE/.claude/kit" ] && [ ! -e "$R/.claude/kit" ]; then
+    cp -r "$HERE/.claude/kit" "$R/.claude/kit" && echo "/.claude/kit/" >> "$EXC"
+  fi
   added=0; agents_added=0
   for S in "$SKILLS"/*/; do
     n="$(basename "$S")"
