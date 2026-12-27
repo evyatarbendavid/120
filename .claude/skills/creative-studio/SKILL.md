@@ -15,6 +15,7 @@ collected, and pointers to the specialist skills. Read only the reference the ta
 | A scroll / configurator / 3D website | `references/websites.md` | `gsap-scrolltrigger`, `threejs-aaa-graphics-builder`, `hallmark`, `cro` |
 | A 3D browser game | skill `cinematic-layers` | `threejs-game-director`, `threejs-qa-release` |
 | Paid campaigns for a business | `references/meta-ads.md` | `ads`, `ad-creative`, `offers`, `ugc-ad-matrix` |
+| A keyword from a reel ("volumetric lighting", "flow map") | `references/techniques.md` | the row says if working code exists |
 | "What should we buy?" | `references/tools-and-prices.md` | prices change: check the vendor page the same day |
 
 ## The method (same for every medium)

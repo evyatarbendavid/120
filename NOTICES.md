@@ -167,3 +167,35 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `creative-studio` | Original. Structure ideas credited in its references to notslop.exe, creativegonzalo, dodoships.ai, jeremy_juchno, lynam_up, artem.novitckii. | MIT |
 | `agent-reach` | [https://github.com/Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) at af15a76, skill text only, rendered in English. Vetted: OK. | MIT |
 | _plugin_ `egm` (`plugins/egm`) | [https://github.com/google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) 0.2.0, unmodified subset. Vetted: OK, no hooks. | Apache-2.0 |
+| `dan-koe` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `sims` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `low-poly` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `ps2` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `kurzgesagt` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `zach-3d-films` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `vox` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `minecraft` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `anthropic` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `roblox` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `taste-copywriting` | [https://github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `animation-vocabulary` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `apple-design` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `ask-emil` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `emil-design-eng` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `gestures` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `learn-taste` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `mobile-native` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `pick-ui-library` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `prototype` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `ui-research` | [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-architect` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-backend` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-brand` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-build` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-deploy` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-design` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-diff` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-entrepreneur` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-launch` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-recon` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `replica-test` | [https://github.com/jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill), 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |

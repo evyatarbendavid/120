@@ -1,0 +1,37 @@
+# Every keyword from the reels, and how to do it here
+
+Sources: notslop.exe (10 words), creativegonzalo (8 steps), dodoships.ai (6 steps), promptroad (11 words).
+"Done" = working code in this repo. "Recipe" = known method, not built yet by us.
+
+| keyword | what it changes | Blender (Cycles) | browser (three.js) | state |
+|---|---|---|---|---|
+| Modeling / shapes / boxes first | silhouette | `scripts/make_car.py`: lofts, wing sections, lathes, bevels | export GLB | done |
+| Base color | reads the parts | one flat material per part | same | done |
+| PBR / materials | metal, rubber, lacquer | Principled BSDF with coat, carbon checker | `MeshPhysicalMaterial` + environment map | done |
+| Procedural textures | wood, moss, beads of water | Noise, Wave, Voronoi into color, roughness and bump | canvas noise or shader | done |
+| Normal map | rough asphalt | scanned normal, strength 0.35 wet, 0.9 dry | `normalScale` 0.3-0.5 | done |
+| Displacement mapping | flat cliff becomes cracked rock | Subdivision + Displace modifier with a rock height map, or material displacement | dense mesh moved by a height map at load; `displacementMap` for small depth | recipe |
+| Fractal trees | branching trees | scanned trees are better; else a recursive branch script | L-system merged into one geometry | recipe |
+| Alpha masking | leaves, ferns, vines | leaf cards with alpha; limit `transparent_max_bounces` to 6-8 | `alphaTest` 0.5 or `alphaToCoverage`, never blended | done in Blender |
+| Instancing | a whole forest | linked mesh data, 300 trees | `InstancedMesh` in grid chunks | done |
+| Clutter / world | makes the place believable | fence, boards, stains, one orange cable | same models | done |
+| Shadow map / soft shadows (PCSS) | contact and depth | large light size, automatic | `PCFSoftShadowMap`; PCSS needs a custom shader chunk | basic done |
+| Ambient occlusion (GTAO) | dark where things meet | automatic | `GTAOPass` | done |
+| Global illumination | light bounces | automatic; 1-2 diffuse bounces | sky light + GTAO is an approximation | done |
+| Lighting: dusk and one lamp | mood | sky at low power + one practical lamp in frame | HDR sky + one shadow light | done |
+| Volumetric clouds | sky with depth | a photographed sky is cheaper and better | ray-marched noise | done |
+| Volumetric lighting | light shafts in haze | fog from the depth pass in `film_post.py`; real shafts need a volume box around the lamp only | radial blur from the sun, or shaft cones | fog done, shafts recipe |
+| Screen space reflections | wet floor | automatic: low roughness + puddle mask | `SSRPass` on the floor only | done |
+| Planar reflection | a pool as a mirror | automatic | `Reflector` or `Water`: the scene drawn again upside down | recipe |
+| Flow map | water that moves | animate the mapping of two noise layers | two normal maps moved along a flow texture, cross-faded | recipe |
+| Sea / waves | living water | Ocean modifier | `Water` or Gerstner waves | recipe |
+| Particles: rain, spray, mist | weather | `film_post.py` puts them in from the depth pass | pools of points and lines | done |
+| Storm / lightning | climax | flash a sky light for 2 frames, thunder in `film_build.py` | light flash + bolt mesh | sound done |
+| Emissive + bloom | lamps glow | `film_post.py` | `UnrealBloomPass` with a high threshold | done |
+| Post: contrast, grain, vignette | film look | `film_post.py` | output pass | done |
+| Camera: slow push in | tension | one path in `film.py` | follow camera | done |
+
+Named tools in the reels: installed are the sixteen `claude-animation-skills`, Agent Reach, EGM, Emil Kowalski's design
+skills, `taste-copywriting`, Replica. Waiting for the owner's yes, because the scanner stopped them: Impeccable, Taste
+Skill (it brings a Stop hook), Claude SEO, and five of Emil's. Not installed on purpose: OpenWA (risks the WhatsApp
+number), Claude-BugHunter (attack tools), Sternify, Vela and the Meta-ads plugin given by comment (paid or closed).
