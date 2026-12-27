@@ -133,3 +133,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `sound-design` | [https://github.com/EditAtlas/skills](https://github.com/EditAtlas/skills), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | Apache-2.0 |
 | `video-check` | [https://github.com/EditAtlas/skills](https://github.com/EditAtlas/skills), via web-hunter 2026-12-06. Vetted with scan-skills.py (no HIGH findings). | Apache-2.0 |
 | `zach-d-films` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `stick-figure` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
