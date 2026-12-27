@@ -58,7 +58,7 @@ Studio light on a dark floor always looks like 3D. What made the 911 GT3 look re
    pink tail glass, black holes instead of wire mesh, opaque windows (use Schlick from |cos|; Blender's Fresnel node mirrors on the inner sheet of
    a two-sheet pane), wrong letter width, no number plate, plain tyres and discs, blue shade stronger than in the photo.
 5. Use reference photos only to compare. Publish pictures only on CC0 or licensed backgrounds, and credit the model's artist. The track photo shows other brands' signs: blur or crop them for a paid ad.
-6. **Pin the exact version before modelling.** "911 GT3" has four looks (991.1, 991.2, 992.1, 992.2). Ask for one photo or a link of the wanted car first; a day went into the wrong generation here.
+6. **Pin the exact version before modelling.** "911 GT3" has four looks (991.1, 991.2, 992.1, 992.2). Ask for one photo or a link of the wanted car first; here most of the work went into the wrong generation.
 7. **Where models come from.** Objaverse (Hugging Face) downloads without a login but holds models only up to about 2022. Newer ones are on Sketchfab: search is open
    (`api.sketchfab.com/v3/search?type=models&downloadable=true&q=`), the download needs the owner's login: they download the GLB and send it, or save a token in the credential form.
    Compare face counts: the same mesh uploaded by someone else under a freer licence is a re-upload, and the stricter licence of the original counts.
