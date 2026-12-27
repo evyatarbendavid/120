@@ -53,6 +53,12 @@ if [ -d "$HERE/plugins/egm" ] && command -v claude >/dev/null && [ ! -d "$HOME/.
     timeout 60 claude plugin marketplace add "$HOME/.claude/vendor-plugins/egm" >/dev/null 2>&1 &&
     timeout 60 claude plugin install egm@egm >/dev/null 2>&1 && log "plugin egm installed" || log "plugin egm not installed"
 fi
+# Reviewed copies used through an entry skill (claude-seo, client-site-security). Files only: not installed as plugins, so no hook is registered.
+for P in claude-seo claude-bughunter; do
+  if [ -d "$HERE/plugins/$P" ] && [ ! -d "$HOME/.claude/vendor-plugins/$P" ]; then
+    mkdir -p "$HOME/.claude/vendor-plugins" && cp -r "$HERE/plugins/$P" "$HOME/.claude/vendor-plugins/" && log "reviewed copy $P ready"
+  fi
+done
 # Shared kit of the animation skills (artemnovitckii/claude-animation-skills, MIT). They look for it at <skills>/../kit.
 if [ -d "$HERE/.claude/kit" ]; then
   mkdir -p "$HOME/.claude/kit"; cp -r --update=none "$HERE/.claude/kit/." "$HOME/.claude/kit/" 2>/dev/null

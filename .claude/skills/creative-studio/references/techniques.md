@@ -31,7 +31,17 @@ Sources: notslop.exe (10 words), creativegonzalo (8 steps), dodoships.ai (6 step
 | Post: contrast, grain, vignette | film look | `film_post.py` | output pass | done |
 | Camera: slow push in | tension | one path in `film.py` | follow camera | done |
 
-Named tools in the reels: installed are the sixteen `claude-animation-skills`, Agent Reach, EGM, Emil Kowalski's design
-skills, `taste-copywriting`, Replica. Waiting for the owner's yes, because the scanner stopped them: Impeccable, Taste
-Skill (it brings a Stop hook), Claude SEO, and five of Emil's. Not installed on purpose: OpenWA (risks the WhatsApp
-number), Claude-BugHunter (attack tools), Sternify, Vela and the Meta-ads plugin given by comment (paid or closed).
+Named tools in the reels, all installed: the sixteen `claude-animation-skills`, Agent Reach, EGM, Emil Kowalski's skills,
+`taste-copywriting`, Replica, `impeccable`, `design-taste-frontend` (without its Stop hook), `claude-seo`,
+`client-site-security`, `claude-md-improver`, Epic's `unreal-*` (needs Unreal on the owner's computer).
+Cannot be installed, see `connections.md`: Sternify, Vela, the Meta-ads plugin given by comment, OpenWA, Blender MCP, Search Console.
+
+## Six words instead of "make it realistic" (reel DhcMC0TtjZB)
+1 procedural instancing (a whole city from copies), 2 PBR textures (bricks, grime, scratches), 3 planar reflections (wet road
+as a mirror), 4 emissive bloom (signs light up), 5 volumetric light (beams in rain), 6 color grading. Ask for them by name, in this order.
+
+## A real product or car: never model it from memory
+The owner rejected a code-built sports car ("not accurate at all"). For anything people know by shape: find a licensed model
+(Objaverse on Hugging Face, `allenai/objaverse`: search the metadata for name + licence, take CC BY / CC BY-SA / CC0), measure it
+against the real dimensions, clean it (hidden twin panels, wrong badges), light it, and credit the artist on the page and in the video text.
+`scripts/car_911.py` + `render_911.py` show the whole way. A brand's name and logo in a paid ad needs the brand's permission.

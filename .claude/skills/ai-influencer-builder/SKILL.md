@@ -1,6 +1,6 @@
 ---
 name: ai-influencer-builder
-description: Builds a fictional AI influencer with the user: character card, Higgsfield brief, consistency pack and episode plan. Triggers: AI influencer, character, כוכב, דמות.
+description: "Builds a fictional AI influencer with the user: character card, Higgsfield brief, consistency pack and episode plan. Triggers: AI influencer, character, כוכב, דמות."
 ---
 
 # ai-influencer-builder

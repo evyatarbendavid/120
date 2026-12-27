@@ -39,3 +39,10 @@ the depth pass, which hides interpolation errors. About 1h40 for a 24 s film.
 - Clamp highlights before upscaling, or lamps get black outlines.
 - Move the car and camera through a still world. Then road and trees blur correctly by themselves.
 - Blender's own compositor is not needed: write linear EXR with depth and finish in numpy.
+
+## Swapping in a real car (2026-12-27)
+`film.py --car MODEL.glb --gt3` uses the 2013 911 GT3 by ProDevelo (Sketchfab 21167ac4da0e40fbbb887249f1e8ad98, CC BY 4.0; credit the artist).
+`car_911.py` shows what a downloaded model usually needs: wheels lying at the origin, two calipers per disc, plain grey materials,
+blank badge squares, doubled panels facing inwards. Colour every material differently first and look: one picture tells which part is which.
+Ask which exact version the client means (Carrera, GT3 and GT3 RS are three different cars) and show a still before a long render.
+Test one small frame of **every** stage before the full run, and check that the render command really names the new model.

@@ -1,6 +1,6 @@
 ---
 name: faceless-channel-planner
-description: Builds one CHANNEL.md for a faceless YouTube channel (script rules, settings, packaging) and runs each new video from one line. Triggers: faceless channel, ערוץ.
+description: "Builds one CHANNEL.md for a faceless YouTube channel (script rules, settings, packaging) and runs each new video from one line. Triggers: faceless channel, ערוץ."
 ---
 
 # faceless-channel-planner

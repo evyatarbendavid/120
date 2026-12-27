@@ -1,6 +1,6 @@
 ---
 name: model-ab-test
-description: Runs a fair A/B test of two AI video models: one prompt, locked settings, scorecard and cost per usable clip. Triggers: Kling vs Seedance, השוואה, קלינג, מודל.
+description: "Runs a fair A/B test of two AI video models: one prompt, locked settings, scorecard and cost per usable clip. Triggers: Kling vs Seedance, השוואה, קלינג, מודל."
 ---
 
 # model-ab-test

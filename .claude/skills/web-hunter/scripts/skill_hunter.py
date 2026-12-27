@@ -121,7 +121,7 @@ def read_license(folder):
         d = nd
     for root in roots:
         for fn in sorted(os.listdir(root)) if os.path.isdir(root) else []:
-            if re.match(r"(?i)(licen[sc]e|copying|unlicense)", fn):
+            if re.match(r"(?i)(licen[sc]e|copying|unlicense)", fn) and os.path.isfile(os.path.join(root, fn)):
                 txt = open(os.path.join(root, fn), encoding="utf-8", errors="replace").read(6000)
                 for pat, name, ok in LICENSES:
                     if re.search(pat, txt, re.I):

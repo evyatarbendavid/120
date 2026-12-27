@@ -1,6 +1,6 @@
 ---
 name: own-first
-description: Use BEFORE building a system or choosing a paid/external tool or service (booking, bot, form, scraper, video, calculator, site parts): search the owner's catalog of things they already built and reuse it; when the owner says "build it yourself" and it is built, save it to the catalog so every session knows.
+description: "Use BEFORE building a system or choosing a paid/external tool or service (booking, bot, form, scraper, video, calculator, site parts): search the owner's catalog of things they already built and reuse it; when the owner says \"build it yourself\" and it is built, save it to the catalog so every session knows."
 ---
 
 # own-first: reuse what the owner already built

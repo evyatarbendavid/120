@@ -1,6 +1,6 @@
 ---
 name: hebrew-voice-test
-description: Prepares Hebrew text for text-to-speech, writes test sentences and a scoring table to compare voice tools. Triggers: Hebrew voice, Cartesia, ElevenLabs, קרטזיה, קול.
+description: "Prepares Hebrew text for text-to-speech, writes test sentences and a scoring table to compare voice tools. Triggers: Hebrew voice, Cartesia, ElevenLabs, קרטזיה, קול."
 ---
 
 # hebrew-voice-test

@@ -1,6 +1,6 @@
 ---
 name: launch-brief
-description: Reads the user's site, writes a sourced facts file and a launch-video brief with a ready /brag command. Triggers: launch video, brag, השקה, בריף.
+description: "Reads the user's site, writes a sourced facts file and a launch-video brief with a ready /brag command. Triggers: launch video, brag, השקה, בריף."
 ---
 
 # launch-brief

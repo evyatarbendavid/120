@@ -1,6 +1,6 @@
 ---
 name: prompt-remix
-description: Turns a prompt from a public prompt library into the user's own project, keeping the structure and crediting the creator. Triggers: remix prompt, מאגר, פרומפט.
+description: "Turns a prompt from a public prompt library into the user's own project, keeping the structure and crediting the creator. Triggers: remix prompt, מאגר, פרומפט."
 ---
 
 # prompt-remix

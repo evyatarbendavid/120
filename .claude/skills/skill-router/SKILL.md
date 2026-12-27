@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: Use FIRST when asked to build, create, make, design, write, edit or produce something non-trivial (site, app, video, reel, logo, bot, campaign, document, code) or "which skill fits": splits the task into its needs and picks the right installed skills per need. תבנה, תיצור, תעשה לי, תכין, תעצב, איזה סקיל מתאים. Searches every skill and agent installed now (repo, ~/.claude, account, plugins).
+description: "Use FIRST when asked to build, create, make, design, write, edit or produce something non-trivial (site, app, video, reel, logo, bot, campaign, document, code) or \"which skill fits\": splits the task into its needs and picks the right installed skills per need. תבנה, תיצור, תעשה לי, תכין, תעצב, איזה סקיל מתאים. Searches every skill and agent installed now (repo, ~/.claude, account, plugins)."
 license: MIT
 ---
 

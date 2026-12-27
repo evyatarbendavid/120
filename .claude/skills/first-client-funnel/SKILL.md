@@ -1,6 +1,6 @@
 ---
 name: first-client-funnel
-description: Helps a beginner win a first client for AI product videos: find shops, free samples, offer. Never writes cold email or SMS. Triggers: first client, לקוח, חנויות.
+description: "Helps a beginner win a first client for AI product videos: find shops, free samples, offer. Never writes cold email or SMS. Triggers: first client, לקוח, חנויות."
 ---
 
 # first-client-funnel

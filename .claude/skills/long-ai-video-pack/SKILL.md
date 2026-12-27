@@ -1,6 +1,6 @@
 ---
 name: long-ai-video-pack
-description: Turns one idea into a full production pack for a long AI video: script, character cards, style and a Seedance prompt per scene. Triggers: long AI video, ארוך, סצנות, קריינות.
+description: "Turns one idea into a full production pack for a long AI video: script, character cards, style and a Seedance prompt per scene. Triggers: long AI video, ארוך, סצנות, קריינות."
 ---
 
 # long-ai-video-pack

@@ -26,7 +26,7 @@ def load(path):
 def camera_at(frame):  # the same path as film.py
     t = max(0.0, min(1.0, frame / TOTAL))
     e = t * t * (3 - 2 * t)
-    az, dist, h = math.radians(36 - 27 * e), 9.6 - 3.5 * e, 1.45 - 0.72 * e
+    az, dist, h = math.radians(36 - 27 * e), 8.6 - 3.1 * e, 1.42 - 0.66 * e
     y = -SPEED * frame / FPS
     s = 0.010
     loc = np.array([math.sin(az) * dist + s * math.sin(frame * .9), y + .7 + math.cos(az) * dist, h + s * math.sin(frame * 1.31 + 1)])
@@ -96,7 +96,7 @@ def spray(img, depth, frame, amount):
     h, w = depth.shape
     lit = cv2.resize(blur(cv2.resize(img, (w // 8, h // 8), interpolation=cv2.INTER_AREA), 9), (w, h))
     items = []
-    for wheel, (wx, wy) in enumerate(((-.82, 1.62), (.82, 1.62), (-.84, -1.72), (.84, -1.72))):
+    for wheel, (wx, wy) in enumerate(((-.78, 1.17), (.78, 1.17), (-.78, -1.27), (.78, -1.27))):
         for age in range(0, 26):
             for k in range(3 if wheel < 2 else 1):
                 rs = np.random.RandomState(((int(frame) - age) * 13 + wheel) * 7 + k)

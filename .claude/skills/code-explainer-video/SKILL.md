@@ -1,6 +1,6 @@
 ---
 name: code-explainer-video
-description: Builds a short animated explainer video in code, in a pasted style, with storyboard approval and word-synced sound. Triggers: code video, explainer, אטלס, אנימציה.
+description: "Builds a short animated explainer video in code, in a pasted style, with storyboard approval and word-synced sound. Triggers: code video, explainer, אטלס, אנימציה."
 ---
 
 # code-explainer-video

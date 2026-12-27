@@ -23,6 +23,8 @@ ap.add_argument('--frames', required=True)
 ap.add_argument('--res', default='540x960')
 ap.add_argument('--samples', type=int, default=14)
 ap.add_argument('--threads', type=int, default=0)
+ap.add_argument('--car', help='GLB of the 911 (see car_911.py); without it the car of make_car.py is used')
+ap.add_argument('--gt3', action='store_true', help='--car is the 2013 911 GT3 (car_911.load_gt3_991)')
 args = ap.parse_args()
 STAGE, A = args.stage, args.assets
 FPS, SPEED, TOTAL = 24, 9.0, 540          # slow motion: metres per second of film
@@ -31,6 +33,17 @@ os.makedirs(args.out, exist_ok=True)
 os.environ['NO_EXPORT'] = '1'
 car = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_car.py'))
 sc = bpy.context.scene
+if args.car:                                 # swap the code-built car for the scanned-quality 911
+    for o in list(sc.objects):
+        bpy.data.objects.remove(o)
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, here)
+    import car_911
+    if args.gt3:
+        gt3_parts, _ = car_911.load_gt3_991(args.car)
+        car_911.TYRE_R = .338
+    else:
+        car_911.load(args.car)
 rnd = random.Random(11)
 CLAY, WET, NIGHT, WORLD = STAGE == 2, STAGE >= 7, STAGE >= 6, STAGE >= 5
 
@@ -133,7 +146,7 @@ make_linear(rig)
 for name in ('wheel_FL', 'wheel_FR', 'wheel_RL', 'wheel_RR'):
     hub = bpy.data.objects[name]
     hub.rotation_mode = 'XYZ'
-    linear(hub, 'rotation_euler', 0, 0.0, SPEED * TOTAL / FPS / 0.35)   # rolls towards -Y
+    linear(hub, 'rotation_euler', 0, 0.0, SPEED * TOTAL / FPS / (car_911.TYRE_R if args.car else 0.35))   # rolls towards -Y
     make_linear(hub)
 
 # ---------- car materials ----------
@@ -194,8 +207,30 @@ def rubber(m):
     l.new(bu.outputs[0], b.inputs['Normal'])
 
 
-M = {k: bpy.data.materials[k] for k in ('paint', 'accent', 'carbon', 'rubber', 'metal', 'white', 'rainlight')}
-if STAGE >= 3:
+if args.gt3 and STAGE >= 3:
+    color = tuple(float(v) for v in os.environ.get('CAR_COLOR', '.78,.78,.77').split(','))
+    car_911.look_gt3_991(gt3_parts, color, night=NIGHT)
+    paint(bpy.data.materials['paint'], color, True); paint(bpy.data.materials['paint_bumper'], color, True)
+    for m in ('paint', 'paint_bumper'):
+        bpy.data.materials[m].node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = .1
+    rubber(bpy.data.materials['rubber'])
+elif args.car and STAGE >= 3:
+    paint(bpy.data.objects['c_boot.008_0'].data.materials[0], tuple(float(v) for v in os.environ.get('CAR_COLOR', '.60,.008,.010').split(',')), True)
+    rubber(bpy.data.objects['tyre_RL'].data.materials[0])
+    for name, color, rough, metal, coat in (('silver', (.55, .56, .58), .24, 1, 0), ('plastic', (.012, .012, .013), .42, 0, 0), ('full_black', (.006, .006, .006), .6, 0, 0),
+                                            ('window', (.010, .012, .014), .03, 0, 1), ('Material.001', (.03, .03, .032), .35, .3, 1)):
+        b = bpy.data.materials[name].node_tree.nodes['Principled BSDF']
+        for k, v in (('Base Color', (*color, 1)), ('Roughness', rough), ('Metallic', metal), ('Coat Weight', coat), ('Alpha', 1)):
+            for li in list(b.inputs[k].links):
+                bpy.data.materials[name].node_tree.links.remove(li)
+            b.inputs[k].default_value = v
+    lamp = bpy.data.objects['c_Plane.001_0'].data.materials[0].copy()
+    bpy.data.objects['c_Plane.001_0'].data.materials[0] = lamp
+    b = lamp.node_tree.nodes['Principled BSDF']
+    b.inputs['Coat Weight'].default_value = 1
+    b.inputs['Emission Strength'].default_value = 14 if NIGHT else .4     # the lamp picture says which parts glow
+M = {k: bpy.data.materials.get(k) for k in ('paint', 'accent', 'carbon', 'rubber', 'metal', 'white', 'rainlight')}
+if STAGE >= 3 and not args.car:
     paint(M['paint'], (0.010, 0.050, 0.42), True)
     paint(M['accent'], (0.95, 0.17, 0.012), True)
     carbon(M['carbon'])
@@ -207,7 +242,7 @@ if STAGE >= 3:
         bb.inputs['Emission Strength'].default_value = 26
 
 # race number on the wing flap and the engine cover (invented team)
-if STAGE >= 3:
+if STAGE >= 3 and not args.car:
     font_mat = new_mat('decal', (0.86, 0.86, 0.84), 0.35)
     for text, size, loc, rot in (
             ('ERGO', 0.135, (0, 2.640, 1.065), (math.radians(56), 0, math.radians(180))),
@@ -415,7 +450,9 @@ if STAGE == 1:
         if o in car_parts or (o.parent and o.parent.name.startswith('wheel_')):
             o.hide_render = True
     blue, orange, black = (new_mat('box%d' % i, c, 0.8) for i, c in enumerate([(0.02, 0.09, 0.80), (0.95, 0.22, 0.01), (0.02, 0.02, 0.02)]))
-    for size, pos, mat in (((0.85, 4.4, 0.45), (0, -0.2, 0.42), blue), ((1.9, 0.5, 0.12), (0, -2.6, 0.2), orange),
+    yellow = new_mat('box9', (0.75, 0.03, 0.02), 0.8)
+    for size, pos, mat in (((1.80, 4.35, 0.50), (0, -0.06, 0.47), yellow), ((1.35, 2.1, 0.48), (0, 0.25, 0.96), black),
+                           *(((0.28, 0.66, 0.66), (x, y, 0.33), black) for x in (-.80, .80) for y in (-1.274, 1.167))) if args.car else (((0.85, 4.4, 0.45), (0, -0.2, 0.42), blue), ((1.9, 0.5, 0.12), (0, -2.6, 0.2), orange),
                            ((1.1, 0.4, 0.12), (0, 2.35, 1.0), orange), ((0.12, 0.3, 0.6), (0, 2.2, 0.72), black),
                            ((0.4, 0.8, 0.4), (0, 0.6, 0.85), blue), ((1.5, 1.6, 0.3), (0, 0.3, 0.35), blue),
                            ((0.35, 0.7, 0.7), (0.84, -1.72, 0.35), black), ((0.35, 0.7, 0.7), (-0.84, -1.72, 0.35), black),
@@ -454,14 +491,14 @@ if STAGE <= 3:
     lo.rotation_euler = (math.radians(48), 0, math.radians(130))
     sc.collection.objects.link(lo)
 if NIGHT:  # the rain light really lights the road, and a soft rim follows the car
-    for kind, energy, color, loc, tgt, size in (('AREA', 7 if WET else 12, (1.0, 0.03, 0.012), (0, 2.62, 0.39), (0, 6.5, 0), 0.12),
+    for kind, energy, color, loc, tgt, size in (('AREA', 7 if WET else 12, (1.0, 0.03, 0.012), (0, 2.32, 0.62) if args.car else (0, 2.62, 0.39), (0, 6.5, 0), 0.9 if args.car else 0.12),
                                                 ('AREA', 260, (0.55, 0.72, 1.0), (-4.2, -3.5, 3.4), (0, 0.6, 0.5), 2.2)):
         li = bpy.data.lights.new('l', kind)
         li.energy, li.color, li.size = energy, color, size
         lo = bpy.data.objects.new('l', li)
         lo.location, lo.parent = loc, rig
         lo.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-        lo.visible_glossy = kind == 'AREA' and energy < 100
+        lo.visible_glossy = energy < 100 and not args.car
         lo.visible_camera = False
         sc.collection.objects.link(lo)
 if CLAY:
@@ -480,7 +517,7 @@ cam.data.dof.aperture_fstop = 2.8
 def camera_at(frame):
     t = max(0.0, min(1.0, frame / TOTAL))
     e = t * t * (3 - 2 * t)
-    az, dist, h = math.radians(36 - 27 * e), 9.6 - 3.5 * e, 1.45 - 0.72 * e
+    az, dist, h = math.radians(36 - 27 * e), 8.6 - 3.1 * e, 1.42 - 0.66 * e
     y = -SPEED * frame / FPS
     shake = 0.010
     loc = Vector((math.sin(az) * dist + shake * math.sin(frame * 0.9), y + 0.7 + math.cos(az) * dist, h + shake * math.sin(frame * 1.31 + 1)))

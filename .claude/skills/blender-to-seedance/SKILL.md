@@ -1,6 +1,6 @@
 ---
 name: blender-to-seedance
-description: Prepares a Blender scene for Seedance 2.5 with locked geometry and cameras, then writes the prompt. Triggers: blockout, archviz, Blender to Seedance, וילה, בלנדר.
+description: "Prepares a Blender scene for Seedance 2.5 with locked geometry and cameras, then writes the prompt. Triggers: blockout, archviz, Blender to Seedance, וילה, בלנדר."
 ---
 
 # blender-to-seedance

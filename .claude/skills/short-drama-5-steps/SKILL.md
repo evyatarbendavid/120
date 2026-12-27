@@ -1,6 +1,6 @@
 ---
 name: short-drama-5-steps
-description: Plans one short AI drama episode in five steps, from idea to edit, with a locked character sheet. Triggers: short drama, character sheet, דרמה, סצנות.
+description: "Plans one short AI drama episode in five steps, from idea to edit, with a locked character sheet. Triggers: short drama, character sheet, דרמה, סצנות."
 ---
 
 # short-drama-5-steps

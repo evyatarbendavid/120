@@ -1,6 +1,6 @@
 ---
 name: motion-brief
-description: Interviews the user and writes a precise motion-graphics brief for HyperFrames. Triggers: animation brief, motion, מושן, אנימציה, בריף.
+description: "Interviews the user and writes a precise motion-graphics brief for HyperFrames. Triggers: animation brief, motion, מושן, אנימציה, בריף."
 ---
 
 # motion-brief

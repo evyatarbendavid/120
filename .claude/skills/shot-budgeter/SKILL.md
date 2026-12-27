@@ -1,6 +1,6 @@
 ---
 name: shot-budgeter
-description: Assigns an AI video model to each shot by shot type and the user's own prices, and totals the cost. Triggers: video budget, cost per shot, תקציב, מודל.
+description: "Assigns an AI video model to each shot by shot type and the user's own prices, and totals the cost. Triggers: video budget, cost per shot, תקציב, מודל."
 ---
 
 # shot-budgeter

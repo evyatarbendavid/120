@@ -27,3 +27,9 @@ The owner rejected our first browser race (2026-12-27): cone trees, an empty fie
 4. One place people want to be in. Choose the place before the effects.
 Its eleven keywords: displacement mapping, fractal trees, alpha masking, procedural textures, soft shadows (PCSS),
 ambient occlusion (GTAO), planar reflection, flow map, particle system, volumetric lighting, emissive + bloom.
+
+## Reel DhcMC0TtjZB, "You asked Claude for this, and it gave you this" (27 s)
+Opens on the **finished** neon city in rain, cuts back to the grey box version, then six keywords, one wipe each, with a speed counter
+running in the corner and one yellow word per caption. Ends on before / after side by side and "Comment DRIVE".
+Copy the build: result first, one change per 3-4 s, something moving on screen all the time, the comparison again before the ask.
+A rainy neon street hides cheap geometry and shows reflections, bloom and beams at once: the best setting for a first 3D reel.

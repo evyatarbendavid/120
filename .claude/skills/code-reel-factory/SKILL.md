@@ -1,6 +1,6 @@
 ---
 name: code-reel-factory
-description: Plans and renders a vertical reel built from code with HyperFrames: script, voiceover, scenes, checks. Triggers: code reel, HyperFrames, מפעל, ריל.
+description: "Plans and renders a vertical reel built from code with HyperFrames: script, voiceover, scenes, checks. Triggers: code reel, HyperFrames, מפעל, ריל."
 ---
 
 # code-reel-factory
