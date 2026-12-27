@@ -45,3 +45,17 @@ The owner rejected a code-built sports car ("not accurate at all"). For anything
 (Objaverse on Hugging Face, `allenai/objaverse`: search the metadata for name + licence, take CC BY / CC BY-SA / CC0), measure it
 against the real dimensions, clean it (hidden twin panels, wrong badges), light it, and credit the artist on the page and in the video text.
 `scripts/car_911.py` + `render_911.py` show the whole way. A brand's name and logo in a paid ad needs the brand's permission.
+
+## A 3D car (or product) that looks like a real photograph (2026-12-27, tested)
+Studio light on a dark floor always looks like 3D. What made the 911 GT3 look real was putting it inside a real photo:
+1. **Real place, measured light.** Poly Haven HDRIs with `backplates` (API: `https://api.polyhaven.com/files/<id>`, key `backplates`) come with
+   dozens of real photos from the same spot, CC0. Example: `zwartkops_start_morning` (race track). Preview cheaply: fetch the first 128 KB of
+   each JPEG and read the embedded thumbnail and focal length.
+2. `plate_solve.py PHOTO PANO.hdr FOCAL HORIZON OUT.json` finds which way the photo looks inside the panorama and the camera's response curve.
+3. `photo_911.py MODEL SOLVE.json OUT.jpg --dist --side --turn --size` renders the car lit by that HDRI with a shadow catcher;
+   `photo_grade.py` joins them in scene light with the photo's own curve. 1920x1280 at 40 samples takes 2-3 minutes on 4 cores.
+4. **Compare with photos of the real thing, side by side**, and fix one difference at a time. What gave the car away: glowing lamps in daylight,
+   pink tail glass, black holes instead of wire mesh, opaque windows (use Schlick from |cos|; Blender's Fresnel node mirrors on the inner sheet of
+   a two-sheet pane), wrong letter width, no number plate, plain tyres and discs, blue shade stronger than in the photo.
+5. Use reference photos only to compare. Publish pictures only on CC0 or licensed backgrounds, and credit the model's artist. The track photo shows other brands' signs: blur or crop them for a paid ad.
+
