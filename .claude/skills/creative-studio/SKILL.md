@@ -16,6 +16,7 @@ collected, and pointers to the specialist skills. Read only the reference the ta
 | A 3D browser game | skill `cinematic-layers` | `threejs-game-director`, `threejs-qa-release` |
 | Paid campaigns for a business | `references/meta-ads.md` | `ads`, `ad-creative`, `offers`, `ugc-ad-matrix` |
 | A keyword from a reel ("volumetric lighting", "flow map") | `references/techniques.md` | the row says if working code exists |
+| A house, villa, shop or room with a camera tour | `references/techniques.md`, section on a house from code; `scripts/house_film/` | build it alone, small test frames first, then the resumable render |
 | A real car or product that must look like a photo | `references/techniques.md`, last section; `scripts/photo_911.py`, `plate_solve.py`, `photo_grade.py` | ask which exact version first; compare with real photos side by side |
 | A tool from a reel that is a connection, not a skill | `references/connections.md` | what works here, what needs the owner's computer, what is paid |
 | "What should we buy?" | `references/tools-and-prices.md` | prices change: check the vendor page the same day |

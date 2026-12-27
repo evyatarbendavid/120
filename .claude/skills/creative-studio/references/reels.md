@@ -33,3 +33,10 @@ Opens on the **finished** neon city in rain, cuts back to the grey box version, 
 running in the corner and one yellow word per caption. Ends on before / after side by side and "Comment DRIVE".
 Copy the build: result first, one change per 3-4 s, something moving on screen all the time, the comparison again before the ask.
 A rainy neon street hides cheap geometry and shows reflections, bloom and beams at once: the best setting for a first 3D reel.
+
+## Reel DhbcvBfBiVi, "I asked Claude for a racing game. Then I added 11 skills" (59 s)
+Crude version first; then one step at a time: a diagonal **line of light** crosses the frame and leaves the improved picture behind it, a dark card
+says the step number, its name and one plain line of explanation. Ends on before / after. Its eleven effects: procedural modelling, clear-coat flake
+paint, dynamic reflections, parallax occlusion mapping, leaf translucency, cascaded shadows, water ripples, volumetric smoke, heat haze, god rays,
+per-object motion blur. The author's download page (augmentclaude.com) is not reachable from the cloud, so the effects were rebuilt here:
+`scripts/house_film/` has the wipe, the cards and most of the effects working on a real film.

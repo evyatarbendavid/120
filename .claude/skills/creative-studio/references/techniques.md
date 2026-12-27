@@ -66,3 +66,24 @@ Studio light on a dark floor always looks like 3D. What made the 911 GT3 look re
    `wheel`, `lamp`, `hood`, `tail`, `wing` (moving camera, shallow focus, the same place as a soft background, real asphalt under the tyre).
    `film_build.py SOLVE OUTDIR FRAMES...` grades both with the photo's own curve so they match. Test one 360x640 frame of every shot (about 15 s each)
    and show the owner a storyboard before the full render. A new car needs only `load_X`, `look_X`, `real_X` in `car_911.py`, then `--car X`.
+
+## A house (or any place) built from code, with a tour inside (2026-12-27, tested, `scripts/house_film/`)
+The owner said: build it yourself, ask for nothing, come back with a finished film. This is the route that worked, all free, on 4 CPU cores:
+1. **House**: `house.py` makes walls with openings, windows, slats, stairs, kitchen, fireplace, sofa and pool from a few functions in metres. Only plants,
+   trees, some props, textures and skies come from Poly Haven (CC0, `get.py`). White walls look right as plain plaster with a little bump; a photo texture
+   of plaster looks dirty. Modern furniture is quicker to build (`cushion`, `seat`) than to find.
+2. **Camera**: a curve through keys (time, position, look-at, lens) at eye height 1.6 m, 18-20 mm on a 36 mm tall frame inside, 27-30 mm for the car.
+   Shots that follow each other share the speed at the joint, so the walk from the car through the door to the pool is one move.
+3. **Light**: a sky picture whose sun is turned per shot (front lit outside, from the pool side inside, behind the house at dusk). Inside: one soft lamp under
+   the ceiling and one that shines up at it, or the ceiling turns orange from the floor. Dusk: exposure -2 and warm lamps in every room.
+4. **Build stages of the same shot**: grey boxes, grey model, materials in flat light, sun, plants. Same camera curve, so wipes line up.
+5. **Time**: a 648x1152 frame at 10 samples costs about 25 s. Render 10 keys a second (6 for slow shots) with the vector pass and let `post.py` make 30 frames a
+   second: it warps both neighbours along the motion, keeps the nearer surface where they disagree, and adds half-frame motion blur. Blender's vector
+   pass in picture coordinates: next position = (x - Z, y + W), previous = (x + X, y - Y). Set `pass_alpha_threshold` so glass does not hide what is behind it.
+6. **Sound**: `music.py` composes an original track; choose the tempo so the wipes fall on beats (109.09 BPM = 0.55 s), then place real sounds by their loudest point.
+7. **Test before the long render**: one small frame of every shot (270x480, 10 samples, seconds each), look at them, fix, then start the resumable queue `run.sh`.
+
+## A car the free models do not have
+Take a clean licensed model of the same generation and build the differences: `house_film/car_992.py` turns a CC BY 992 Turbo S into a GT3 with Weissach look
+(closed rear intakes, black front mask, bonnet slots and stripe, swan-neck wing, centre exhaust, diffuser, gold wheels, yellow calipers). Look for
+parts that are inside out (one lamp was) and replace them with a mirrored copy of the good side. Say in the credits what the base was.
