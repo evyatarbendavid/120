@@ -136,3 +136,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `stick-figure` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `minimalistic-graphics` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `map-route` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `breakdown` | [https://github.com/artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
