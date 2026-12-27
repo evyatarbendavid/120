@@ -1,0 +1,64 @@
+---
+name: hebrew-narration
+description: 'Add free, natural Hebrew voice-over (קריינות) and a music and effects mix to a finished video, without paid voice services. Runs VoxCPM2 (Apache-2.0) on the CPU of the session, records several takes, picks the best by measured pronunciation and naturalness, places lines on the picture. Triggers: קריינות, קול, voiceover, narration, TTS בעברית, דיבוב.'
+license: MIT
+---
+
+# Hebrew narration, free
+
+Written for this repository (2026-12-27) after a real job: a 40 s Hebrew reel that had no sound at all.
+The voice is synthetic and invented from a description, so no real person is imitated.
+
+Never clone a real person's voice without that person's clear consent. Say plainly that the voice is synthetic.
+
+## What you need
+
+A cloud session with 4 cores and 15 GB of memory is enough; about 8 GB of disk; `uv`, `ffmpeg`; access to pypi.org and
+huggingface.co. No key, no account, no cost. Set up once per session, in the background, while you write the script:
+
+`bash <this skill>/scripts/setup.sh $WORK` (5-10 minutes)
+
+Run every script below from `$WORK` with its own Python: `HF_HOME=$PWD/hf venv/bin/python <this skill>/scripts/X.py`.
+For `say.py` add these, they made it about twice as fast (2.5 to 1.2 s per step, measured):
+`MALLOC_TRIM_THRESHOLD_=100000000000 MALLOC_MMAP_THRESHOLD_=100000000000 MALLOC_MMAP_MAX_=0 MALLOC_TOP_PAD_=536870912`
+
+## Steps
+
+1. **Look at the picture first.** Note the second at which every title, cut and object appears. Narration is written to
+   those times. About 2.2 Hebrew words per second is calm; leave 0.3 s of air between lines.
+2. **Write for the ear, not a copy of the titles.** The titles are already on screen: say what they mean. Short
+   sentences, one idea each. Numbers as words ("שלוש בלילה"). Add a comma where a person would breathe.
+3. **Audition 2-4 voices** with `say.py audition`. Ask for: native Hebrew speaker, age, mood, close microphone, "speaks
+   naturally like talking to a friend". Score them with `judge.py --files`. A pitch that moves 6-12 semitones sounds
+   alive; under 4 is flat.
+4. **Record every line in that voice**, 3 takes: `say.py lines lines.json takes --ref voice.wav --seeds 1,2,3`. Run it
+   in the background, nothing heavy next to it, and stop it before `judge.py` (together they can run out of memory).
+5. **Choose** with `judge.py lines.json takes --json report.json`. Read the phonetic line under each take: a Hebrew
+   transcript looks right even when a vowel is wrong. Words to check every time: עונה, שלכם, לכם, ישנתם, names, and
+   "AI" (it should read as ey-ay). To fix one: rephrase with a word that has one reading ("ה-AI מחזיר תשובה" instead of
+   "עונה", which came out feminine in 5 of 5 takes), then record again with `--only`. Do not add niqqud: with this model
+   it broke the word ("ישנתם" came out as "yoshkinatam"). The phonetic model is trained on other languages: treat it as a hint and compare takes.
+6. **Place** with `place.py plan.json takes voice.wav`: where each line starts, and, for a line whose words must meet
+   several pictures, its parts cut at natural pauses. Never stretch the voice. It then does what a sound editor does:
+   removes rumble, softens s sounds, evens the level, adds a very small room.
+7. **Music under it**: `duck.py voice.wav music.wav premix.wav`. Music drops about 5 dB and makes room in the speech
+   band while someone speaks, and returns between lines. Use music you made or that is licensed for business use
+   (an Instagram business account cannot use most popular songs).
+8. **Effects**: the `sound-design` skill, with `keep_audio: true` and `under_voice: true`.
+9. **Check the result**: transcribe the final mix, not the clean voice: every word must still be found. Loudness about
+   -14 LUFS, true peak under -1 dBTP, picture stream copied untouched, same length.
+
+## Say this to the owner
+
+Instagram asks for its AI label on realistic-sounding audio made with AI: remind them to turn it on when uploading.
+
+You cannot hear. Report what was measured and ask for one listen, naming the 2-3 moments most worth checking.
+
+## Original music, when you need a bed
+
+`examples/night_to_sunrise_bed.py` is the bed of the first job: 40.4 s at 100 BPM, felt piano, strings and plucks from
+real recordings (VSCO 2 Community Edition, CC0), calm at night and opening up at a sunrise. Copy it, change the chords,
+the tempo and the bar where things open up. Choose the tempo so that bars fall on the film's main cuts: try tempos in
+code and keep the one with the smallest distance. Get the samples with a sparse checkout (about 300 MB), then run
+`examples/tune_samples.py` once, because the note names in the files are an octave off and some are slightly out of tune.
+`scripts/master.py` adds the effects track and finishes the loudness.
