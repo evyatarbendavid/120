@@ -111,6 +111,11 @@ if '--bench' in a:
     for lab, fn in (('warm', lambda: None), ('base', lambda: None), ('nodenoise', lambda: setattr(c, 'use_denoising', False)), ('notransparentlimit', lambda: setattr(c, 'transparent_max_bounces', 12)), ('norays', lambda: 'rays' in D.objects and setattr(D.objects['rays'], 'hide_render', True)), ('bounce3', lambda: (setattr(c, 'max_bounces', 3), setattr(c, 'diffuse_bounces', 1))), ('nolighttree', lambda: setattr(c, 'use_light_tree', False))):
         fn(); t0 = time.time(); bpy.ops.render.render(); print('BENCH', lab, round(time.time() - t0, 1), flush=True)
     sys.exit()
+if '--depth' in a:                                                         # a quick pass with only the distance of every pixel: exact moves for the in-between step
+    c.samples = 1; c.use_denoising = False; c.max_bounces = 0; c.transparent_max_bounces = 64; bpy.context.view_layer.use_pass_vector = False; bpy.context.view_layer.use_pass_z = True; r.image_settings.color_depth = '32'; r.image_settings.exr_codec = 'ZIP'
+    if 'rays' in D.objects: D.objects['rays'].hide_render = True
+    for o in D.objects:
+        if o.name.startswith('flame'): o.hide_render = True
 for k in keys:
     f = f'{OUT}/{SHOT}_{k:04d}.' + ('exr' if EXR else 'png')
     if os.path.exists(f): continue

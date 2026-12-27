@@ -80,6 +80,8 @@ The owner said: build it yourself, ask for nothing, come back with a finished fi
 5. **Time**: a 648x1152 frame at 10 samples costs about 25 s. Render 10 keys a second (6 for slow shots) with the vector pass and let `post.py` make 30 frames a
    second: it warps both neighbours along the motion, keeps the nearer surface where they disagree, and adds half-frame motion blur. Blender's vector
    pass in picture coordinates: next position = (x - Z, y + W), previous = (x + X, y - Y). Set `pass_alpha_threshold` so glass does not hide what is behind it.
+   The vector pass mixes two moves on every outline, which breaks wires, leaves and chair legs. For still scenes render a second pass with one sample and
+   the distance only (`tour.py --depth`, about 2 s a frame) and compute the move from distance and the two known cameras (`carry` in `post.py`): thin lines stay whole.
 6. **Sound**: `music.py` composes an original track; choose the tempo so the wipes fall on beats (109.09 BPM = 0.55 s), then place real sounds by their loudest point.
 7. **Test before the long render**: one small frame of every shot (270x480, 10 samples, seconds each), look at them, fix, then start the resumable queue `run.sh`.
 

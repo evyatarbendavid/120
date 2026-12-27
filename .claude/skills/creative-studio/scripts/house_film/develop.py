@@ -6,10 +6,10 @@ def _proc(look):
     if look and look in L: g.appendTransform(O.LookTransform(src='Linear Rec.709', dst='Linear Rec.709', looks=look))
     g.appendTransform(O.DisplayViewTransform(src='Linear Rec.709', display='sRGB', view='AgX')); return _c.getProcessor(g).getOptimizedCPUProcessor(O.OPTIMIZATION_DEFAULT)
 _p = {}
-EV = dict(inside=.45, entry=.45, pool=.10, dusk=-2.0, blocks=-.15, model=-.15, mats=0., light=.0, full=.0, car=.05, walk=.05)
-def develop(x, shot, look='AgX - Medium High Contrast'):
+EV = dict(inside=.72, entry=.72, pool=.18, dusk=-1.8, blocks=-.15, model=-.15, mats=0., light=.0, full=.0, car=.05, walk=.05)
+def develop(x, shot, look='AgX - Medium High Contrast', ev=None):
     """scene-linear RGB -> display RGB float 0..1, with lens glow and a light grade."""
-    x = np.maximum(x, 0) * 2. ** EV[shot]; h, w = x.shape[:2]
+    x = np.maximum(x, 0) * 2. ** (EV[shot] if ev is None else ev); h, w = x.shape[:2]
     s = cv2.resize(np.minimum(np.maximum(x - 1.1, 0), 14), (w // 4, h // 4), interpolation=cv2.INTER_AREA); g = sum(cv2.GaussianBlur(s, (0, 0), r * w / 1080) * k for r, k in ((3, .30), (11, .16), (34, .07)))
     x = np.ascontiguousarray((x + cv2.resize(g, (w, h)) * (1.35 if shot == 'dusk' else .7)).astype(np.float32))
     if look not in _p: _p[look] = _proc(look)
