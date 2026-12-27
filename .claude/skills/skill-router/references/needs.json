@@ -27,6 +27,7 @@
      "hallmark"
     ],
     "support": [
+     "creative-studio",
      "ui-ux-pro-max",
      "frontend-design",
      "ui-styling"
@@ -596,6 +597,7 @@
      "threejs-animation"
     ],
     "support": [
+     "creative-studio",
      "hallmark",
      "gsap-core",
      "ui-ux-pro-max"
@@ -889,6 +891,7 @@
      "ai-video-editing-workflow"
     ],
     "support": [
+     "creative-studio",
      "reel-edit-hooks",
      "caption-animation",
      "hyperframes",
@@ -979,6 +982,7 @@
      "hyperframes"
     ],
     "support": [
+     "creative-studio",
      "motion-graphics",
      "product-launch-video",
      "motion-studio",

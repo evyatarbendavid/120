@@ -164,3 +164,6 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `blender-video-editing` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-texture-baking` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-scene-setup` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `creative-studio` | Original. Structure ideas credited in its references to notslop.exe, creativegonzalo, dodoships.ai, jeremy_juchno, lynam_up, artem.novitckii. | MIT |
+| `agent-reach` | [https://github.com/Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) at af15a76, skill text only, rendered in English. Vetted: OK. | MIT |
+| _plugin_ `egm` (`plugins/egm`) | [https://github.com/google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) 0.2.0, unmodified subset. Vetted: OK, no hooks. | Apache-2.0 |

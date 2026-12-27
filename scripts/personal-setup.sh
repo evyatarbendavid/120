@@ -47,6 +47,12 @@ python3 -c "import curl_cffi" >/dev/null 2>&1 || pipq curl_cffi || log "curl_cff
 # 1) user level
 mkdir -p "$HOME/.claude/skills"
 cp -r --update=none "$SKILLS/." "$HOME/.claude/skills/" 2>/dev/null
+# Plugins kept as reviewed copies in plugins/ (Google's EGM, Apache-2.0, no hooks), installed with Claude's own plugin command.
+if [ -d "$HERE/plugins/egm" ] && command -v claude >/dev/null && [ ! -d "$HOME/.claude/vendor-plugins/egm" ]; then
+  mkdir -p "$HOME/.claude/vendor-plugins" && cp -r "$HERE/plugins/egm" "$HOME/.claude/vendor-plugins/" &&
+    timeout 60 claude plugin marketplace add "$HOME/.claude/vendor-plugins/egm" >/dev/null 2>&1 &&
+    timeout 60 claude plugin install egm@egm >/dev/null 2>&1 && log "plugin egm installed" || log "plugin egm not installed"
+fi
 # Shared kit of the animation skills (artemnovitckii/claude-animation-skills, MIT). They look for it at <skills>/../kit.
 if [ -d "$HERE/.claude/kit" ]; then
   mkdir -p "$HOME/.claude/kit"; cp -r --update=none "$HERE/.claude/kit/." "$HOME/.claude/kit/" 2>/dev/null
