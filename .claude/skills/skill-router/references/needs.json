@@ -594,10 +594,12 @@
    "query": "3d web three.js webgl animation scene interactive",
    "team": {
     "lead": [
-     "threejs-animation"
+     "creative-studio"
     ],
     "support": [
-     "creative-studio",
+     "threejs-animation",
+     "threejs-aaa-graphics-builder",
+     "gsap-scrolltrigger",
      "hallmark",
      "gsap-core",
      "ui-ux-pro-max"
@@ -773,6 +775,86 @@
    "yields_to": [],
    "builtin": [],
    "kind": "capability"
+  },
+  {
+   "id": "film_3d",
+   "label": "סרטון / רינדור תלת מימד (Blender)",
+   "triggers": [
+    [
+     "blender",
+     5
+    ],
+    [
+     "בלנדר",
+     5
+    ],
+    [
+     "סרטון תלת",
+     5
+    ],
+    [
+     "סרטון בתלת",
+     5
+    ],
+    [
+     "ריל תלת",
+     5
+    ],
+    [
+     "רינדור",
+     4
+    ],
+    [
+     "3d video",
+     5
+    ],
+    [
+     "3d film",
+     5
+    ],
+    [
+     "3d animation",
+     4
+    ],
+    [
+     "cgi",
+     4
+    ],
+    [
+     "סרטון&תלת מימד",
+     5
+    ],
+    [
+     "ריל&תלת מימד",
+     5
+    ],
+    [
+     "אנימציה&תלת מימד",
+     4
+    ]
+   ],
+   "query": "blender 3d film render lighting materials weather camera reel",
+   "team": {
+    "lead": [
+     "creative-studio"
+    ],
+    "support": [
+     "blender-rendering",
+     "blender-lighting-lookdev",
+     "blender-pbr-materials",
+     "blender-weather-fx",
+     "blender-hardsurface-modeling",
+     "cinematic-layers"
+    ],
+    "check": [
+     "video-check"
+    ]
+   },
+   "agents": [],
+   "note": "Time one final frame and tell the owner before a full render. Rendering uses no model quota.",
+   "yields_to": [],
+   "builtin": [],
+   "kind": "deliverable"
   },
   {
    "id": "video_short_edit",
@@ -1569,6 +1651,7 @@
     ],
     "support": [
      "ad-creative",
+     "creative-studio",
      "marketing-campaign",
      "analytics",
      "attribution"
