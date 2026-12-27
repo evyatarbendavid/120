@@ -151,3 +151,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `threejs-qa-release` | [https://github.com/majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-core` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `blender-rendering` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `blender-lighting-lookdev` | [https://github.com/EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), via web-hunter 2026-12-27. Vetted with scan-skills.py (no HIGH findings). | MIT |
