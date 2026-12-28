@@ -41,6 +41,15 @@ All controls: `curl 127.0.0.1:1919/v2/controls`.
 - Transcribe the final mix piece by piece as well: a line that is clear alone can lose a word under the music.
 - `--full` (full-size decoder) measured about the same as the light one; use it for the final takes only.
 
+**Gender and story (2026-12-28, second round: the owner sent the film back for both)**
+- Hebrew spelling hides gender. The narrator said "מי ona" and "האתר שלכם osa" (feminine) and every transcript looked right. Run `phonetic.py` on the chosen takes, and
+  avoid words whose written form has two readings (עונה, עושה, רוצה, קונה, בונה). Use one form for the same person all through; the plural ("לקוחות שכותבים") avoids the question.
+- **Every line must follow from the one before it.** A customer writes, then "we design" has no link. Order that worked: problem, what the site does about it, result,
+  "how does it work?", what we build, the morning after, proof, call to action. If the picture is in another order, move whole scenes at existing hard cuts.
+- **Firm and steady** instead of cheerful: `texture.authoritative` 3, `mood.dominance` 3, `mood.arousal` 1.5, `mood.valence` -0.7, `expressive.expressive` 3, `texture.deep` 0.8,
+  with `--kinds t` (the freer reading swallowed line ends). Pitch settled at 125-160 Hz on all lines instead of 125-216.
+- Keep speech under about 75 % of the film. Above 85 % it sounds rushed, whatever the voice.
+
 **Side characters.** BlueV3 (`scripts/character.py`; native Hebrew, 15 stock voices) gave the most natural short lines ("היי, אפשר הצעת מחיר?"): movement
 45 st/s and jitter 1.9 %, inside the range of real people; the old ones had 19 and 0.8. Its voices come from the LibriTTS-R corpus, **CC BY 4.0: the post's caption
 needs a credit**, for example `Voices: LibriTTS-R (CC BY 4.0)`. Keep each character's pitch well away from the narrator's (about 120, 170 and 215 Hz here).

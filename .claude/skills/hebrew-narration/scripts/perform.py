@@ -13,7 +13,7 @@ E = 'emphasis_nv_nodur.emphasis'
 def record(a):
     L = json.load(open(a.lines)); os.makedirs(a.takes, exist_ok=True)
     for s in a.seeds.split(','):
-        for kind in 'tn':
+        for kind in a.kinds:
             for k, l in L.items():
                 if a.only and k not in a.only.split(','): continue
                 o = f'{a.takes}/{k}_{kind}{s}.wav'; t = l['text']; m = .9 if kind == 't' else .7
@@ -75,7 +75,7 @@ def sync(a):
     json.dump(plan, open(a.plan, 'w')); rows.sort()
     for i, (b, e, f, t) in enumerate(rows): print(f"{b:6.2f}-{e:6.2f} {'gap %.2f' % (b - rows[i - 1][1]) if i else '':9s} {f:12s} {t}")
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); q = p.add_subparsers(dest='cmd', required=True)
-r = q.add_parser('record'); r.add_argument('lines'); r.add_argument('takes'); r.add_argument('--seeds', default='1,2,3'); r.add_argument('--only'); r.add_argument('--full', action='store_true', help='full-size sound decoder')
+r = q.add_parser('record'); r.add_argument('lines'); r.add_argument('takes'); r.add_argument('--seeds', default='1,2,3'); r.add_argument('--only'); r.add_argument('--kinds', default='tn', help='t = close to the direction, n = freer; t alone when the end of lines is swallowed'); r.add_argument('--full', action='store_true', help='full-size sound decoder')
 r = q.add_parser('pick'); r.add_argument('lines'); r.add_argument('takes'); r.add_argument('--shard', default='0/1'); r.add_argument('--limit', type=float, default=80, help='seconds; run again to go on'); r.add_argument('--top', type=int, default=3)
 r = q.add_parser('sync'); r.add_argument('lines'); r.add_argument('takes'); r.add_argument('plan'); r.add_argument('sel')
 if __name__ == '__main__': a = p.parse_args(); globals()[a.cmd](a)
