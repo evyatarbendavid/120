@@ -1,4 +1,4 @@
-"""Take the tremble out of a synthetic voice and keep its sound.   steady.py TAKES_DIR OUT_DIR [--home 150]   |   steady.py report FILE...
+"""Take the tremble out of a synthetic voice and keep its sound.   steady.py TAKES_DIR OUT_DIR [--lively | --home 150]   |   steady.py report FILE...
 
 1. redraws only the pitch line (Praat overlap-add): no 3-10 Hz wobble, no cycle jitter, the sentence melody stays; --home pulls
    every take to one base pitch (at most 2.5 semitones) so lines recorded apart sound like one reading
@@ -36,6 +36,6 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'report':
         for p in sys.argv[2:]: j, h, n = report(p); print(f'{os.path.basename(p):24s} jitter {j:.2f}%  shimmer {h:.1f}%  harmonic {n:.1f} dB')
         sys.exit()
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('takes'); a.add_argument('out'); a.add_argument('--home', type=float); a.add_argument('--amount', type=float, default=.8); a = a.parse_args(); os.makedirs(a.out, exist_ok=True)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('takes'); a.add_argument('out'); a.add_argument('--home', type=float); a.add_argument('--amount', type=float, default=.8); a.add_argument('--lively', action='store_true', help='for lines read in different tones: keep every line at its own pitch and full melody'); a = a.parse_args(); os.makedirs(a.out, exist_ok=True)
     for p in sorted(glob.glob(a.takes + '/*.wav')):
-        o = f'{a.out}/{os.path.basename(p)}'; calm(p, o, a.home); y, sr = sf.read(o); sf.write(o, firm(y, sr, a.amount), sr); print(o, flush=True)
+        o = f'{a.out}/{os.path.basename(p)}'; calm(p, o, None, keep=1.0, sig=.035) if a.lively else calm(p, o, a.home); y, sr = sf.read(o); sf.write(o, firm(y, sr, a.amount), sr); print(o, flush=True)

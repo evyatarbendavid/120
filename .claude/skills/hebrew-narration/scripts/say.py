@@ -4,7 +4,8 @@
   say.py lines lines.json OUTDIR --ref OUT.wav [--seeds 1,2,3] [--only 02,05]
 
 audition invents a synthetic voice from the description. lines reads every line ({"01": "text", ...}) in that same
-voice, one file per line and seed (OUTDIR/01_1.wav). Files that exist are kept, so a stopped run continues.
+voice, one file per line and seed. A line can also be {"text": "...", "tone": "whispering a secret", "ref": "other.wav"}:
+tone changes the delivery and keeps the speaker, ref lets another character speak (OUTDIR/01_1.wav). Files that exist are kept, so a stopped run continues.
 About 9-13 seconds of computing per second of speech on 4 cores: run it in the background."""
 import argparse, json, os, time
 TEXT = "אנחנו כאן גם בלילה. שלוש לפנות בוקר, אתם כבר במיטה, ולקוח כותב לכם."
@@ -22,9 +23,12 @@ def run(out, text, seed, **k):
 if a.cmd == 'audition':
     run(a.out, f'({a.voice})' + a.text, a.seed); json.dump({'text': a.text, 'voice': a.voice, 'seed': a.seed}, open(a.out + '.json', 'w'), ensure_ascii=False)
 else:
-    L = json.load(open(a.lines)); os.makedirs(a.outdir, exist_ok=True); rt = json.load(open(a.ref + '.json'))['text']; keys = a.only.split(',') if a.only else list(L)
+    L = json.load(open(a.lines)); os.makedirs(a.outdir, exist_ok=True); keys = a.only.split(',') if a.only else list(L)
     for sd in a.seeds.split(','):
         for k in keys:
             f = f'{a.outdir}/{k}_{sd}.wav'
-            if not os.path.exists(f): run(f, L[k], int(sd) * 100 + sum(map(ord, k)), prompt_wav_path=a.ref, prompt_text=rt, reference_wav_path=a.ref)
+            if os.path.exists(f): continue
+            e = L[k] if isinstance(L[k], dict) else {'text': L[k]}; r = e.get('ref', a.ref); n = int(sd) * 100 + sum(map(ord, k))
+            if e.get('tone'): run(f, f"({e['tone']}){e['text']}", n, reference_wav_path=r)            # same speaker, new delivery
+            else: run(f, e['text'], n, prompt_wav_path=r, prompt_text=json.load(open(r + '.json'))['text'], reference_wav_path=r)
 print('ALL', flush=True)
