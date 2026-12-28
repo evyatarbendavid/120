@@ -213,3 +213,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `claude-md-improver` | [https://github.com/anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official), 2026-12-27. From the claude-md-management plugin. No hooks. | Apache-2.0 |
 | `claude-seo` | [https://github.com/AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo), 2026-12-27. Entry skill written here; full copy in plugins/claude-seo, its hooks are not registered. | MIT |
 | `client-site-security` | [https://github.com/elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter), 2026-12-27. Entry skill written here; reviewed copy in plugins/claude-bughunter. Only for own or client-approved sites. | MIT, content CC BY 4.0 |
+| `hook-rater` | [https://github.com/ashlrai/hook-rater](https://github.com/ashlrai/hook-rater), via web-hunter 2026-12-28. Vetted with scan-skills.py (no HIGH findings). | MIT |
