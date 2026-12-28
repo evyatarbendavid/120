@@ -28,9 +28,13 @@ For `say.py` add these, they made it about twice as fast (2.5 to 1.2 s per step,
    those times. About 2.2 Hebrew words per second is calm; leave 0.3 s of air between lines.
 2. **Write for the ear, not a copy of the titles.** The titles are already on screen: say what they mean. Short
    sentences, one idea each. Numbers as words ("שלוש בלילה"). Add a comma where a person would breathe.
-3. **Audition 2-4 voices** with `say.py audition`. Ask for: native Hebrew speaker, age, mood, close microphone, "speaks
+3. **Audition 2-4 voices** with `say.py audition`. Ask the owner man or woman, young or mature, or follow `OWNER.md`:
+   the first job was sent back because it had a woman's voice. Send them the samples as MP3 when they are around. Ask for: native Hebrew speaker, age, mood, close microphone, "speaks
    naturally like talking to a friend". Score them with `judge.py --files`. A pitch that moves 6-12 semitones sounds
    alive; under 4 is flat.
+   **Ready voice:** `voices/young_man.wav` (synthetic young man, made here, already steadied) is the voice the owner picked: use it as
+   `--ref` with `--steps 16 --cfg 1.7` unless they ask for another. An invented voice often trembles or jumps in pitch between
+   phrases (one sample went from 216 to 111 Hz): run `steady.py report` on it, and build the reference from its calmest takes.
 4. **Record every line in that voice**, 3 takes: `say.py lines lines.json takes --ref voice.wav --seeds 1,2,3`. Run it
    in the background, nothing heavy next to it, and stop it before `judge.py` (together they can run out of memory).
 5. **Choose** with `judge.py lines.json takes --json report.json`. Read the phonetic line under each take: a Hebrew
@@ -38,6 +42,8 @@ For `say.py` add these, they made it about twice as fast (2.5 to 1.2 s per step,
    "AI" (it should read as ey-ay). To fix one: rephrase with a word that has one reading ("ה-AI מחזיר תשובה" instead of
    "עונה", which came out feminine in 5 of 5 takes), then record again with `--only`. Do not add niqqud: with this model
    it broke the word ("ישנתם" came out as "yoshkinatam"). The phonetic model is trained on other languages: treat it as a hint and compare takes.
+   Then **steady the chosen takes**: `steady.py takes steady --home 150` (home = their usual pitch; a woman about 200). It removes tremble
+   and roughness without changing who is speaking. Place the files from `steady/`.
 6. **Place** with `place.py plan.json takes voice.wav`: where each line starts, and, for a line whose words must meet
    several pictures, its parts cut at natural pauses. Never stretch the voice. It then does what a sound editor does:
    removes rumble, softens s sounds, evens the level, adds a very small room.

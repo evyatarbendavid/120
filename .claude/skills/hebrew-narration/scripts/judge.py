@@ -1,6 +1,7 @@
 """Score takes without ears. Run from the setup WORKDIR.   judge.py lines.json OUTDIR [--json report.json]   |   judge.py --files a.wav b.wav
 
-For every take: are the words right (Hebrew transcriber), naturalness (DNSMOS), pitch movement (flat = robotic), length,
+For every take: are the words right (Hebrew transcriber), naturalness (DNSMOS), pitch movement (flat = robotic), whether it sounds
+like a man or a woman (vocal tract), length,
 pauses, and the sounds really spoken as phonetic letters, because a Hebrew transcript hides wrong vowels.
 Marks the best take per line. A line whose words are wrong in every take is marked REDO."""
 import argparse, difflib, glob, json, os, re, warnings; warnings.filterwarnings('ignore')
@@ -23,6 +24,15 @@ def ipa(z):
         last = t
     return ''.join(o)
 # compare the way it sounds: no punctuation or niqqud, and full or short spelling (הכול / הכל) counts as the same word
+def body(y, sr):
+    """length of the speaker's vocal tract in cm from the vowel resonances: men about 16-18.5, women about 14-15.5"""
+    z = librosa.resample(y, orig_sr=sr, target_sr=10000); f0, v, _ = librosa.pyin(z, fmin=60, fmax=400, sr=10000, frame_length=1024, hop_length=100); z = np.append(z[0], z[1:] - .97 * z[:-1]); o = []
+    for i in np.flatnonzero(v)[::2]:
+        s = z[max(0, i * 100 - 125):i * 100 + 125]
+        if len(s) < 250 or np.abs(s).max() < .02: continue
+        r = np.roots(librosa.lpc(s * np.hamming(250), order=12)); r = r[np.imag(r) > 0]; f = np.angle(r) * 10000 / 2 / np.pi; f = np.sort(f[(-10000 / np.pi * np.log(np.abs(r)) < 500) & (f > 200)])
+        if len(f) >= 4: o.append(f[:4])
+    return round(float(np.mean([(2 * k + 1) * 35000 / (4 * np.median(o, 0)[k]) for k in (1, 2, 3)])), 1) if len(o) > 5 else 0
 plain = lambda s: [re.sub('(?<=.)[וי]', '', w) for w in re.sub(r'[^א-תa-z0-9 ]', '', re.sub('[֑-ׇ]', '', s.lower()).replace('-', ' ')).split()]
 def judge(f, want=None):
     y, sr = sf.read(f, dtype='float32'); y = y if y.ndim == 1 else y.mean(1); z = librosa.resample(y, orig_sr=sr, target_sr=16000); z = z / max(1e-6, np.abs(z).max()) * .9
@@ -36,11 +46,11 @@ def judge(f, want=None):
             if j - i >= 7: pauses.append([i / 100, j / 100])
             i = j
         i += 1
-    d = dict(file=f, start=s0, end=s1, speech=round(s1 - s0, 2), text=text, conf=round(float(np.mean([x.probability for x in w])), 2) if w else 0, p808=round(float(m['p808_mos']), 2), sig=round(float(m['sig_mos']), 2), f0=round(float(np.median(f0))) if len(f0) else 0, move=round(float(np.percentile(st, 95) - np.percentile(st, 5)), 1), pauses=pauses, ipa=ipa(z), words=[[x.word.strip(), round(x.start, 2), round(x.end, 2)] for x in w])
+    d = dict(file=f, start=s0, end=s1, speech=round(s1 - s0, 2), text=text, conf=round(float(np.mean([x.probability for x in w])), 2) if w else 0, p808=round(float(m['p808_mos']), 2), sig=round(float(m['sig_mos']), 2), f0=round(float(np.median(f0))) if len(f0) else 0, tract=body(y, sr), move=round(float(np.percentile(st, 95) - np.percentile(st, 5)), 1), pauses=pauses, ipa=ipa(z), words=[[x.word.strip(), round(x.start, 2), round(x.end, 2)] for x in w])
     if want: d['match'] = round(difflib.SequenceMatcher(None, ''.join(plain(want)), ''.join(plain(text)), autojunk=False).ratio(), 2)
     d['score'] = round(d['p808'] + d['sig'] + d['conf'] + min(d['move'], 9) / 6 - 4 * (1 - d.get('match', 1)), 2)
     return d
-show = lambda d, star=' ': print(f"{star} {os.path.basename(d['file'])} score {d['score']} words {d.get('match', '-')} conf {d['conf']} p808 {d['p808']} sig {d['sig']} pitch {d['f0']} Hz moves {d['move']} st, speech {d['start']}-{d['end']} pauses {' '.join('%.2f-%.2f' % tuple(x) for x in d['pauses'])}\n    {d['text']}\n    {d['ipa']}", flush=True)
+show = lambda d, star=' ': print(f"{star} {os.path.basename(d['file'])} score {d['score']} words {d.get('match', '-')} conf {d['conf']} p808 {d['p808']} sig {d['sig']} pitch {d['f0']} Hz tract {d['tract']} cm moves {d['move']} st, speech {d['start']}-{d['end']} pauses {' '.join('%.2f-%.2f' % tuple(x) for x in d['pauses'])}\n    {d['text']}\n    {d['ipa']}", flush=True)
 if a.files:
     for f in a.files: show(judge(f))
 else:

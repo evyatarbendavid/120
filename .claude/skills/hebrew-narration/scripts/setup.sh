@@ -8,7 +8,7 @@ get() { [ -s "$2" ] || { curl -fsSL --retry 4 -o "$2.part" "$1" && mv "$2.part" 
 (
   [ -x venv/bin/python ] || uv venv -q -p 3.12 venv
   # voxcpm needs torch.jit.script, which the newest torch dropped: keep these three pins together
-  uv pip install -q -p venv/bin/python voxcpm==2.0.3 torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 \
+  uv pip install -q -p venv/bin/python voxcpm==2.0.3 torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 praat-parselmouth \
      soundfile librosa scipy pyloudnorm faster-whisper==1.2.1 speechmos onnxruntime
 ) &
 (for f in config.json tokenizer.json tokenizer_config.json special_tokens_map.json tokenization_voxcpm2.py audiovae.pth model.safetensors; do get $H/openbmb/VoxCPM2/resolve/main/$f vox/$f; done) &
