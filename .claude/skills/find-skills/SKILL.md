@@ -143,3 +143,14 @@ I can still help you with this task directly! Would you like me to proceed?
 If this is something you do often, you could create your own skill:
 npx skills init my-xyz-skill
 ```
+
+## Note for Claude Code cloud sessions (added in this repository, not by Vercel)
+
+Node's `fetch` ignores the session's proxy unless told otherwise, so a plain `npx skills find` ends with
+`[SKILLS_SEARCH_FAILED]`. Run it as:
+
+`NODE_USE_ENV_PROXY=1 DISABLE_TELEMETRY=1 npx -y skills find <query>`
+
+If it still fails, `skills.sh` is missing from the environment's allowed hosts: ask the owner to allow it.
+Search here is only for finding. Install through `web-hunter` (fetch, vet, read, install), so the skill is checked
+first and also reaches every other session through this repository.
