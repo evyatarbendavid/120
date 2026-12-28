@@ -215,3 +215,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `client-site-security` | [https://github.com/elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter), 2026-12-27. Entry skill written here; reviewed copy in plugins/claude-bughunter. Only for own or client-approved sites. | MIT, content CC BY 4.0 |
 | `hook-rater` | [https://github.com/ashlrai/hook-rater](https://github.com/ashlrai/hook-rater), via web-hunter 2026-12-28. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `humanizer-he` | [https://github.com/OthmanAdi/humanizer-semitic](https://github.com/OthmanAdi/humanizer-semitic), via web-hunter 2026-12-28. Vetted with scan-skills.py (no HIGH findings). | MIT |
+| `find-skills` | [https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills), via web-hunter 2026-12-28. Vetted with scan-skills.py (no HIGH findings). | MIT |
