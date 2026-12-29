@@ -196,6 +196,18 @@ MEMEOF
   log "added own-first instructions to ~/.claude/CLAUDE.md"
 fi
 
+if ! grep -q "ship-check (from evyatarbendavid/120)" "$MEM" 2>/dev/null; then
+  cat >> "$MEM" <<'MEMEOF'
+
+<!-- ship-check (from evyatarbendavid/120) -->
+## Every time a project goes live
+After any production deploy (Vercel deploy, merge or push to the live branch, hand upload), before saying it is done,
+use the `ship-check` skill: two agents check that it is secure and that it works. The owner asked for these agents
+every time. Report, and fix only after the owner's yes.
+MEMEOF
+  log "added ship-check instructions to ~/.claude/CLAUDE.md"
+fi
+
 # 2) project level, in every checked-out repo (this is what cloud sessions load)
 # Prefer the stable link the image keeps current (/opt/pw-browsers/chromium); fall back to any
 # versioned build in either folder layout (chrome-linux or chrome-linux64).

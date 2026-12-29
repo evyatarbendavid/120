@@ -218,3 +218,4 @@ Result: no hooks, no secrets, no obfuscated code, no binaries other than one sha
 | `humanizer-he` | [https://github.com/OthmanAdi/humanizer-semitic](https://github.com/OthmanAdi/humanizer-semitic), via web-hunter 2026-12-28. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `find-skills` | [https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills), via web-hunter 2026-12-28. Vetted with scan-skills.py (no HIGH findings). | MIT |
 | `site-watch` | Original skill, written for this repository: read-only safety and uptime check of the owner's own Vercel sites (headers, secret-looking settings, error logs, leaked keys, vulnerable libraries). No hooks, changes nothing. | Original |
+| `ship-check` | Original skill, written for this repository: after every go-live two subagents check security and that the live site works; the owner asked for it. No hooks. | Original |
