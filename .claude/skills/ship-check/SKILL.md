@@ -1,6 +1,6 @@
 ---
 name: ship-check
-description: Run every time a project goes live (production deploy, push to the branch Vercel deploys, hand upload), before saying it is done. Two agents review it - one for security, one that uses the live site like a visitor. Triggers: העליתי לאוויר, תעלה לאוויר, דיפלוי, deploy, go live, publish a site or app.
+description: "Run every time a project goes live (production deploy, push to the branch Vercel deploys, hand upload), before saying it is done. Two agents review it - one for security, one that uses the live site like a visitor. Triggers: העליתי לאוויר, תעלה לאוויר, דיפלוי, deploy, go live, publish a site or app."
 ---
 
 # Ship check
